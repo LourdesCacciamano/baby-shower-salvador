@@ -6,7 +6,9 @@
 <meta name="description" content="Te invitamos al baby shower de Salvador. Sábado 9 de enero, 16 hs, Río Ceballos.">
 <meta property="og:title" content="Baby Shower de Salvador">
 <meta property="og:description" content="Sábado 9 de enero, 16 hs, Río Ceballos. ¡Abrí tu invitación!">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+body.solo-panel .step,body.solo-panel .top,body.solo-panel #panel details:not(:has(#guardarNac)){display:none!important}
+body.solo-panel .wrap{max-width:960px}</style>
 <title>Baby Shower de Salvador</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -600,8 +602,8 @@ body.host .solo-host[hidden]{display:none!important}
 
   <!-- Panel de organización -->
   <section class="card panel solo-host" id="panel" hidden>
-    <p class="eyebrow">Solo con el link de organización</p>
-    <h2 style="text-align:left">Panel de organización</h2>
+    <p class="eyebrow">Baby shower de Salvador</p>
+    <h2 style="text-align:left">Votos de cada invitado</h2>
     <button class="btn" type="button" id="excel">Descargar Excel</button>
     <p class="small muted" id="excelEstado"></p>
     <div class="tabla"><table>
@@ -1357,7 +1359,8 @@ onAuthStateChanged(auth, u => {
 // ---------- Arranque ----------
 pintarEvento();
 pintarStats();
-if (location.hash === '#organizacion') { activarPanel(); ir(ULTIMO); }
+// Con #organizacion se muestra solamente la tabla de votos y el botón del Excel
+if (location.hash === '#organizacion') { document.body.classList.add('solo-panel'); activarPanel(); ir(ULTIMO); }
 else ir(0);
 
 </script>
