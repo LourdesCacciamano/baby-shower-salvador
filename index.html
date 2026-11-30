@@ -815,6 +815,27 @@ const musica = (() => {
 
   let ctx = null, master, ruido, timer = null, on = false, actual = null, deseada = 0;
 
+  // En iPhone/iPad el sonido generado se calla si el celular está en silencio. Pedir sesión de "reproducción"
+  // y tener sonando un <audio> mudo en loop hace que suene igual, como un video.
+  let mudo = null;
+  function destrabarIOS() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try {
+      if (!mudo) {
+        const n = 800, b = new DataView(new ArrayBuffer(44 + n));
+        const txt = (o, s) => [...s].forEach((c, k) => b.setUint8(o + k, c.charCodeAt(0)));
+        txt(0, 'RIFF'); b.setUint32(4, 36 + n, true); txt(8, 'WAVEfmt '); b.setUint32(16, 16, true);
+        b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true);
+        b.setUint16(32, 1, true); b.setUint16(34, 8, true); txt(36, 'data'); b.setUint32(40, n, true);
+        for (let k = 0; k < n; k++) b.setUint8(44 + k, 128);
+        mudo = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' })));
+        mudo.loop = true;
+        mudo.setAttribute('playsinline', '');
+      }
+      mudo.play().catch(() => {});
+    } catch (e) {}
+  }
+
   function env(g, t, vol, dur, ataque = 0.006) {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + ataque);
@@ -879,6 +900,7 @@ const musica = (() => {
   }
   return {
     encender() {
+      destrabarIOS();
       try {
         if (!ctx) {
           ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -895,7 +917,7 @@ const musica = (() => {
       } catch (e) { on = false; }
       pintar();
     },
-    apagar() { if (ctx) ctx.suspend(); clearInterval(timer); on = false; pintar(); },
+    apagar() { if (ctx) ctx.suspend(); if (mudo) mudo.pause(); clearInterval(timer); on = false; pintar(); },
     toggle() { on ? this.apagar() : this.encender(); },
     // Cambia de sección en el próximo compás, con fundido cruzado
     paso(n) {
