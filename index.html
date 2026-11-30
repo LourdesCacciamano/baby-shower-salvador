@@ -382,7 +382,7 @@ body.host .solo-host[hidden]{display:none!important}
 <div class="wrap">
   <div class="top">
     <div class="puntos" id="puntos" aria-hidden="true"></div>
-    <button class="musica" id="musica" type="button" aria-pressed="false"><span class="ondas"><i></i><i></i><i></i></span><span id="musicaTxt">Música</span></button>
+    <button class="musica" id="musica" type="button" aria-pressed="false" hidden><span class="ondas"><i></i><i></i><i></i></span><span id="musicaTxt">Música</span></button>
   </div>
 
   <!-- 0 · Sobre -->
@@ -743,7 +743,6 @@ let abriendo = false;
 $('#abrir').addEventListener('click', () => {
   if (abriendo) return;
   abriendo = true;
-  musica.encender();
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('.sobre').classList.add('abierto');
   setTimeout(() => $('.sobre').classList.add('presenta'), reducido ? 0 : 1300);
