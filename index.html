@@ -247,6 +247,7 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 
 /* Panel de organización */
 .panel{text-align:left}
+.resumen-org{grid-template-columns:1fr 1fr}
 .resumen-org .grande{text-align:center}
 .resumen-org .grande:first-child{background:var(--sol)}
 .panel .tabla{overflow-x:auto;border:2px solid var(--linea);border-radius:14px}
@@ -1366,11 +1367,8 @@ let borrarPendiente = null;
 // Totales arriba de la tabla de organización
 function pintarResumenOrg(lista) {
   const van = lista.filter(r => r.asiste === 'si');
-  const personas = van.reduce((a, r) => a + (+r.personas || 0), 0);
   const cont = $('#resumenOrg'); cont.innerHTML = '';
-  [[personas, personas === 1 ? 'persona va' : 'personas van en total'],
-   [van.length, van.length === 1 ? 'respuesta de que va' : 'respuestas de que van'],
-   [lista.length - van.length, 'no pueden']].forEach(([n, txt]) => {
+  [[van.length, 'Sí van'], [lista.length - van.length, 'No pueden']].forEach(([n, txt]) => {
     const d = document.createElement('div'); d.className = 'grande';
     const b = document.createElement('b'); b.textContent = n;
     const s = document.createElement('span'); s.textContent = txt;
