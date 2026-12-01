@@ -7,7 +7,9 @@
 <meta property="og:title" content="Baby Shower de Salvador">
 <meta property="og:description" content="Sábado 9 de enero, 16 hs, Río Ceballos. ¡Abrí tu invitación!">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-body.solo-panel .step,body.solo-panel .top,body.solo-panel #panel details:not(:has(#guardarNac)){display:none!important}
+body.solo-panel .step:not(.paso-stats),body.solo-panel .top,body.solo-panel #panel details:not(:has(#guardarNac)){display:none!important}
+body.solo-panel .paso-stats .guirnalda,body.solo-panel #graciasEyebrow,body.solo-panel .paso-stats .nav,body.solo-panel #sinDatos,body.solo-panel .paso-stats > button{display:none!important}
+body.solo-panel .paso-stats{margin-top:10px}
 body.solo-panel .wrap{max-width:960px}</style>
 <title>Baby Shower de Salvador</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -147,6 +149,10 @@ button{font:inherit;cursor:pointer}
 .opcion .cara{font-family:var(--f-disp);font-size:1.5rem;line-height:1}
 .ojo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#111 0 22%,var(--iris) 24% 62%,#fff 64%);border:2px solid var(--linea);position:relative}
 .ojo::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:7px;left:15px}
+.opcion:disabled,.cal-dias button:disabled,.contador button:disabled{cursor:default;opacity:.55}
+.opcion[aria-pressed="true"]:disabled,.cal-dias button[aria-pressed="true"]:disabled{opacity:1}
+.btn:disabled{cursor:default}
+.aviso-enviado{margin:0;align-self:center;background:#eef6f0;color:#3c6e4b;border:2px solid #cfe3d4;border-radius:999px;padding:6px 16px;font-weight:800;font-size:.92rem}
 .opcion[aria-pressed="true"]{border-color:var(--tinta);background:var(--cielo2);box-shadow:inset 0 0 0 1px var(--tinta)}
 .campo{display:flex;flex-direction:column;gap:6px;text-align:left}
 .campo label,.campo .lbl{font-weight:800;font-size:.95rem}
@@ -277,6 +283,7 @@ body.host .solo-host[hidden]{display:none!important}
 .puntos{display:flex;gap:6px}
 .puntos i{width:8px;height:8px;border-radius:50%;background:rgba(91,67,51,.2);transition:all .3s}
 .puntos i.on{background:var(--tinta);width:22px;border-radius:99px}
+.puntos i:last-child{display:none} /* la última página son las estadísticas, que no son para los invitados */
 .musica{border:0;background:var(--papel);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem;color:var(--tinta);display:inline-flex;gap:8px;align-items:center;box-shadow:0 4px 12px -6px rgba(91,67,51,.4)}
 .musica .ondas{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .musica .ondas i{width:3px;background:var(--tinta);border-radius:2px;height:4px}
@@ -461,7 +468,7 @@ body.host .solo-host[hidden]{display:none!important}
     </div>
     <h2 class="titulo-portada">Alguien muy chiquito está en camino</h2>
     <button class="btn sol late" id="abrir" type="button">Abrir invitación</button>
-    <button class="link solo-host" type="button" style="align-self:center" data-ir="7">Ver respuestas (solo organización)</button>
+    <button class="link solo-host" type="button" style="align-self:center" data-ir="6">Ver respuestas (solo organización)</button>
   </section>
 
   <!-- 1 · Nombre -->
@@ -513,6 +520,7 @@ body.host .solo-host[hidden]{display:none!important}
   <section class="card step" data-step="4" hidden>
     <svg class="asoma" viewBox="0 0 100 100" aria-hidden="true"><use href="#zorro"/></svg>
     <p class="eyebrow">Jugá antes de responder</p>
+    <p class="aviso-enviado" id="yaJugo" hidden>Ya enviaste tus apuestas. ¡Gracias por jugar!</p>
     <h2>¿Cómo va a ser Salvador?</h2>
     <div class="campo">
       <span class="lbl">¿A quién se va a parecer?</span>
@@ -590,29 +598,13 @@ body.host .solo-host[hidden]{display:none!important}
         <pre id="fallbackTxt"></pre>
         <button type="button" class="btn ghost" id="copiar">Copiar texto</button>
       </div>
-      <p class="small muted" id="yaRespondio" hidden>Ya respondiste. Si querés, podés cambiar tu respuesta.</p>
+      <p class="aviso-enviado" id="yaRespondio" hidden>Ya enviaste tu respuesta. ¡Gracias!</p>
       <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn sol" type="submit" id="enviar">Enviar respuesta</button></div>
     </form>
   </section>
 
-  <!-- 6 · Regalo -->
-  <section class="card step" data-step="8" hidden>
-    <svg class="asoma" viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg>
-    <p class="eyebrow">Un regalito para Salvador</p>
-    <div class="regalo-txt">
-      <p>Si desean y pueden, sin ninguna obligación, dejamos un Alias para que no se preocupen por comprar un regalo. Cada uno puede colaborar con lo que quiera y entre todos le compramos a los papis algo que necesiten.</p>
-    </div>
-    <div class="alias">
-      <span class="alias-lbl">Alias</span>
-      <span class="alias-valor" id="aliasValor">baby.shower.salvi</span>
-    </div>
-    <button class="btn sol" type="button" id="copiarAlias">Copiar alias</button>
-    <p class="regalo-gracias">¡Gracias por acompañarnos en esta etapa tan especial! Su presencia es lo más importante, recuerden que el regalo no es obligatorio 🍼💗</p>
-    <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn" type="button" data-sig>Ver resultados</button></div>
-  </section>
-
-  <!-- 7 · Gracias + estadísticas -->
-  <section class="card step" data-step="6" hidden>
+  <!-- 6 · Estadísticas: solo se ven en la vista de organización -->
+  <section class="card step paso-stats" data-step="6" hidden>
     <div class="guirnalda" aria-hidden="true" data-animales="zorro mono conejo leon elefante cebra jirafa"></div>
     <p class="eyebrow" id="graciasEyebrow">¡Gracias!</p>
     <h2 id="graciasTit">Salvador ya sabe tu respuesta</h2>
@@ -794,7 +786,6 @@ document.querySelectorAll('.guirnalda').forEach(g => {
 const steps = [...document.querySelectorAll('.step')];
 const ULTIMO = steps.length - 1;
 const ESTADISTICAS = steps.indexOf($('#graciasTit').closest('.step')); // la página de resultados, donde va el panel
-const REGALO = steps.indexOf($('#copiarAlias').closest('.step')); // después de confirmar se pasa al regalo
 let paso = 0;
 
 // ---------- Navegación ----------
@@ -1002,27 +993,28 @@ function festejar() {
   setTimeout(() => capa.remove(), 3400);
 }
 
-// Al confirmar: si va, el festejo pasa sobre la página de confirmación y recién al terminar va al regalo
+// Al confirmar: si va, el festejo pasa sobre la página de confirmación y al terminar aparece la despedida
 let timerGracias = null;
 function mostrarGracias(va) {
   clearTimeout(timerGracias);
-  if (!va) { ir(REGALO); return; }
+  if (!va) { abrirDespedida(); return; }
   festejar();
   timerGracias = setTimeout(() => {
     document.querySelectorAll('.festejo').forEach(f => f.remove());
-    ir(REGALO);
+    abrirDespedida();
   }, 3400);
 }
 
-// Cerrar invitación: corta la música y muestra la despedida con los días que faltan
-$('#cerrarInv').addEventListener('click', () => {
+// Despedida: corta la música y muestra los días que faltan (al confirmar o con "Cerrar invitación")
+$('#cerrarInv').addEventListener('click', () => abrirDespedida());
+function abrirDespedida() {
   musica.apagar();
   const dias = diasHasta(evento.fecha);
   $('#despedidaCuenta').textContent = dias === null || dias < 0 ? '' : dias === 0 ? '¡Es hoy!' : dias === 1 ? '¡Es mañana!' : `Faltan ${dias} días`;
   const hora = evento.hora ? evento.hora.replace(/^0?(\d+):00$/, '$1') + ' hs' : '';
   $('#despedidaFecha').textContent = [fechaLarga(evento.fecha), hora].filter(Boolean).join(' · ');
   $('#despedida').hidden = false;
-});
+}
 $('#volverAbrir').addEventListener('click', () => { $('#despedida').hidden = true; ir(0); });
 
 // ---------- Juego ----------
@@ -1193,22 +1185,24 @@ $('#imgGanador').addEventListener('click', async () => {
   }
 });
 
-// ---------- Regalo: copiar el alias ----------
-$('#copiarAlias').addEventListener('click', () => {
-  const alias = $('#aliasValor').textContent.trim();
-  const listo = () => {
-    $('#copiarAlias').textContent = '¡Alias copiado!';
-    setTimeout(() => $('#copiarAlias').textContent = 'Copiar alias', 2500);
-  };
-  const seleccionar = () => {
-    // Si el navegador no deja copiar solo, queda el alias marcado para copiarlo a mano
-    const r = document.createRange(); r.selectNodeContents($('#aliasValor'));
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    try { if (document.execCommand('copy')) listo(); } catch (e) {}
-  };
-  if (navigator.clipboard) navigator.clipboard.writeText(alias).then(listo).catch(seleccionar);
-  else seleccionar();
-});
+// ---------- Una sola respuesta por persona ----------
+// Después de enviar quedan bloqueados los juegos y la confirmación (también al volver a abrir la invitación)
+const CLAVE_RESPONDIO = 'baby-shower-salvador-respondio';
+let yaRespondio = false;
+function bloquearRespuesta() {
+  yaRespondio = true;
+  try { localStorage.setItem(CLAVE_RESPONDIO, '1'); } catch (e) {}
+  document.querySelectorAll('#parecido button, #calDias button, #momento button, #pelo button, #ojos button, #sino button, #menos, #mas')
+    .forEach(b => { b.disabled = true; });
+  $('#peso').disabled = true;
+  $('#nombre').disabled = true;
+  $('#enviar').disabled = true;
+  $('#enviar').textContent = 'Respuesta enviada';
+  $('#yaRespondio').textContent = 'Ya enviaste tu respuesta. ¡Gracias!';
+  $('#yaRespondio').hidden = false;
+  $('#yaJugo').hidden = false;
+}
+try { if (localStorage.getItem(CLAVE_RESPONDIO)) bloquearRespuesta(); } catch (e) {}
 
 // ---------- Confirmación ----------
 grupoBotones($('#sino'), v => { resp.asiste = v; $('#campoPersonas').hidden = v !== 'si'; $('#formError').hidden = true; });
@@ -1244,6 +1238,7 @@ $('#copiar').addEventListener('click', () => {
 
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
+  if (yaRespondio) return;
   const nombre = $('#nombre').value.trim();
   const err = $('#formError');
   if (!nombre) { err.textContent = 'Escribí tu nombre así los papás saben quién sos.'; err.hidden = false; $('#nombre').focus(); return; }
@@ -1262,10 +1257,11 @@ $('#form').addEventListener('submit', async e => {
     $('#fallback').hidden = true;
     $('#graciasEyebrow').textContent = d.asiste === 'si' ? '¡Nos vemos ahí!' : 'Gracias por avisar';
     $('#graciasTit').textContent = d.asiste === 'si' ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
+    bloquearRespuesta();
     mostrarGracias(d.asiste === 'si');
   } catch (ex) {
     mostrarRespaldo(d);
-  } finally { btn.disabled = false; btn.textContent = 'Enviar respuesta'; }
+  } finally { if (!yaRespondio) { btn.disabled = false; btn.textContent = 'Enviar respuesta'; } }
 });
 
 // ---------- Estadísticas (para todos: salen de "votos", que no tiene nombres) ----------
@@ -1531,11 +1527,11 @@ async function precargar() {
     if (mio.momento) { juego.momento = mio.momento; marcar($('#momento'), mio.momento); }
     if (mio.pelo) { juego.pelo = mio.pelo; marcar($('#pelo'), mio.pelo); }
     if (mio.ojos) { juego.ojos = mio.ojos; marcar($('#ojos'), mio.ojos); }
-    $('#yaRespondio').hidden = false;
+    bloquearRespuesta();
   } catch (e) { /* sin respuesta previa */ }
 }
 
-// Cada invitado entra de forma anónima: así su respuesta queda guardada con su propio id y la puede cambiar después
+// Cada invitado entra de forma anónima: así su respuesta queda guardada con su propio id (una sola vez)
 onAuthStateChanged(auth, u => {
   if (!u) { signInAnonymously(auth).catch(() => {}); return; }
   uid = u.uid;
@@ -1545,8 +1541,13 @@ onAuthStateChanged(auth, u => {
 // ---------- Arranque ----------
 pintarEvento();
 pintarStats();
-// Con #organizacion se muestra solamente la tabla de votos y el botón del Excel
-if (location.hash === '#organizacion') { document.body.classList.add('solo-panel'); activarPanel(); ir(ESTADISTICAS); }
+// Con #organizacion se ven las estadísticas, la tabla de votos y el Excel; los invitados nunca llegan a las estadísticas
+if (location.hash === '#organizacion') {
+  document.body.classList.add('solo-panel');
+  $('#graciasTit').textContent = 'Estadísticas de los juegos';
+  activarPanel();
+  ir(ESTADISTICAS);
+}
 else ir(0);
 
 </script>
