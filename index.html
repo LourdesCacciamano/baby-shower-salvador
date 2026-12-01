@@ -186,11 +186,19 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 .real{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .real span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}
 
+/* Regalo */
+.regalo-txt{text-align:left;background:var(--cielo2);border-radius:18px;padding:16px 18px;font-size:1rem}
+.alias{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px dashed var(--cafe);border-radius:18px;padding:14px 16px;background:#fff}
+.alias-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--tinta2)}
+.alias-valor{font-family:var(--f-disp);font-weight:700;font-size:1.6rem;color:var(--tinta);overflow-wrap:anywhere;user-select:all}
+.regalo-gracias{font-weight:700;color:var(--tinta)}
+
 /* Estadísticas */
 .grandes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .grande{background:var(--cielo2);border-radius:18px;padding:12px 6px}
 .grande b{display:block;font-family:var(--f-disp);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .grande span{font-size:.78rem;font-weight:700;color:var(--tinta2)}
+.bloque .grande{text-align:center}
 .barras{display:flex;flex-direction:column;gap:10px;text-align:left}
 .barra-fila{display:grid;grid-template-columns:84px 1fr 36px;gap:10px;align-items:center;font-weight:700;font-size:.92rem}
 .pista{height:14px;border-radius:999px;background:var(--cielo2);overflow:hidden}
@@ -451,7 +459,7 @@ body.host .solo-host[hidden]{display:none!important}
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#jirafa"/></svg></div><div><div class="k">Día</div><div class="v" id="vFecha"></div></div></div>
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg></div><div><div class="k">Hora</div><div class="v" id="vHora"></div></div></div>
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#leon"/></svg></div><div><div class="k">Lugar</div><div class="v" id="vLugar"></div><div class="small muted" id="vDir"></div></div></div>
-      <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#conejo"/></svg></div><div><div class="k">Si podés colaborar</div><div class="v" id="vRegalo"></div></div></div>
+      <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#conejo"/></svg></div><div><div class="k">Si podés colaborar con</div><div class="v" id="vRegalo"></div></div></div>
     </div>
     <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn" type="button" data-sig>Seguir</button></div>
   </section>
@@ -492,19 +500,6 @@ body.host .solo-host[hidden]{display:none!important}
         <button type="button" class="opcion" data-v="noche" aria-pressed="false">Noche<span class="small muted">19 a 24 hs</span></button>
       </div>
     </div>
-    <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn" type="button" data-sig>Seguir</button></div>
-  </section>
-
-  <!-- 5 · Más apuestas -->
-  <section class="card step" data-step="5" hidden>
-    <svg class="asoma" viewBox="0 0 100 100" aria-hidden="true"><use href="#cebra"/></svg>
-    <p class="eyebrow">Segunda ronda</p>
-    <h2>Más apuestas</h2>
-    <div class="campo">
-      <label for="medida">¿Cuánto va a medir?</label>
-      <div class="peso" id="medidaTxt" style="text-align:center">50 cm</div>
-      <input type="range" id="medida" min="44" max="56" step="0.5" value="50">
-    </div>
     <div class="campo">
       <span class="lbl">¿Con cuánto pelo viene?</span>
       <div class="opciones" id="pelo">
@@ -523,7 +518,7 @@ body.host .solo-host[hidden]{display:none!important}
     </div>
     <div class="trofeo">
       <div class="copa" aria-hidden="true"></div>
-      <p><b>El día que nazca Salvador vamos a conocer al ganador.</b> Gana quien más se acerque con el día, la hora, el peso, la medida, el pelo y los ojos.</p>
+      <p><b>El día que nazca Salvador vamos a conocer al ganador.</b> Gana quien más se acerque con el día, la hora, el peso, el pelo y los ojos.</p>
     </div>
     <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn" type="button" data-sig>Seguir</button></div>
   </section>
@@ -555,7 +550,23 @@ body.host .solo-host[hidden]{display:none!important}
     </form>
   </section>
 
-  <!-- 6 · Gracias + estadísticas -->
+  <!-- 6 · Regalo -->
+  <section class="card step" data-step="8" hidden>
+    <svg class="asoma" viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg>
+    <p class="eyebrow">Un regalito para Salvador</p>
+    <div class="regalo-txt">
+      <p>Si desean y pueden, sin ninguna obligación, dejamos un Alias para que no se preocupen por comprar un regalo. Cada uno puede colaborar con lo que quiera y entre todos le compramos a los papis algo que necesiten.</p>
+    </div>
+    <div class="alias">
+      <span class="alias-lbl">Alias</span>
+      <span class="alias-valor" id="aliasValor">baby.shower.salvi</span>
+    </div>
+    <button class="btn sol" type="button" id="copiarAlias">Copiar alias</button>
+    <p class="regalo-gracias">¡Gracias por acompañarnos en esta etapa tan especial! Su presencia es lo más importante, recuerden que el regalo no es obligatorio 🍼💗</p>
+    <div class="nav"><button class="link" type="button" data-atras>Atrás</button><button class="btn" type="button" data-sig>Ver resultados</button></div>
+  </section>
+
+  <!-- 7 · Gracias + estadísticas -->
   <section class="card step" data-step="6" hidden>
     <div class="guirnalda" aria-hidden="true" data-animales="zorro mono conejo leon elefante cebra jirafa"></div>
     <p class="eyebrow" id="graciasEyebrow">¡Gracias!</p>
@@ -577,9 +588,8 @@ body.host .solo-host[hidden]{display:none!important}
       </div>
     </div>
     <div class="bloque">
-      <h3>Segunda ronda</h3>
-      <div class="grandes" style="grid-template-columns:1fr 1fr">
-        <div class="grande"><b id="sMedida" style="font-size:1.5rem;padding-block:4px">-</b><span>medida promedio</span></div>
+      <h3>Más apuestas</h3>
+      <div class="grandes">
         <div class="grande"><b id="sOjos" style="font-size:1.25rem;padding-block:6px">-</b><span>ojos más votados</span></div>
         <div class="grande"><b id="sPelo" style="font-size:1.25rem;padding-block:6px">-</b><span>pelo más votado</span></div>
         <div class="grande"><b id="sMomento" style="font-size:1.25rem;padding-block:6px">-</b><span>momento más votado</span></div>
@@ -607,8 +617,8 @@ body.host .solo-host[hidden]{display:none!important}
     <button class="btn" type="button" id="excel">Descargar Excel</button>
     <p class="small muted" id="excelEstado"></p>
     <div class="tabla"><table>
-      <thead><tr><th>Nombre</th><th>¿Va?</th><th>Pers.</th><th>Parecido</th><th>Peso</th><th>Día</th><th>Hora</th><th>Medida</th><th>Pelo</th><th>Ojos</th><th></th></tr></thead>
-      <tbody id="filas"><tr><td colspan="11" class="muted">Todavía no respondió nadie.</td></tr></tbody>
+      <thead><tr><th>Nombre</th><th>¿Va?</th><th>Pers.</th><th>Parecido</th><th>Peso</th><th>Día</th><th>Hora</th><th>Pelo</th><th>Ojos</th><th></th></tr></thead>
+      <tbody id="filas"><tr><td colspan="10" class="muted">Todavía no respondió nadie.</td></tr></tbody>
     </table></div>
     <details>
       <summary>Datos del evento</summary>
@@ -621,7 +631,7 @@ body.host .solo-host[hidden]{display:none!important}
         </div>
         <div class="campo"><label for="eLugar">Lugar</label><input type="text" id="eLugar" placeholder="Ej: Casa de la abuela Rosa"></div>
         <div class="campo"><label for="eDir">Dirección</label><input type="text" id="eDir" placeholder="Calle 123, Barrio"></div>
-        <div class="campo"><label for="eRegalo">Si pueden colaborar</label><input type="text" id="eRegalo" placeholder="Ej: Pañales talle P o M"></div>
+        <div class="campo"><label for="eRegalo">Si pueden colaborar con</label><input type="text" id="eRegalo" placeholder="Ej: Pañales talle P o M"></div>
         <div class="campo"><label for="eSemana">Semana de la ecografía</label><input type="number" id="eSemana" min="4" max="42"></div>
         <button class="btn" type="button" id="guardarEv">Guardar datos</button>
         <p class="small muted" id="evEstado"></p>
@@ -635,7 +645,6 @@ body.host .solo-host[hidden]{display:none!important}
           <div class="campo"><label for="nFecha">Día</label><input type="date" id="nFecha"></div>
           <div class="campo"><label for="nHora">Hora</label><input type="time" id="nHora"></div>
           <div class="campo"><label for="nPeso">Peso (kg)</label><input type="number" id="nPeso" min="1" max="6" step="0.01" placeholder="3.25"></div>
-          <div class="campo"><label for="nMedida">Medida (cm)</label><input type="number" id="nMedida" min="35" max="60" step="0.5" placeholder="50"></div>
         </div>
         <div class="campo"><label for="nPelo">Pelo</label>
           <select id="nPelo" style="font:inherit;padding:12px;border-radius:14px;border:2px solid var(--linea);background:#fff;color:var(--tinta)"><option value="pelado">Pelado</option><option value="poco">Pelusita</option><option value="mucho">Melena</option></select></div>
@@ -718,6 +727,8 @@ document.querySelectorAll('.guirnalda').forEach(g => {
 })();
 const steps = [...document.querySelectorAll('.step')];
 const ULTIMO = steps.length - 1;
+const ESTADISTICAS = steps.indexOf($('#graciasTit').closest('.step')); // la página de resultados, donde va el panel
+const REGALO = steps.indexOf($('#copiarAlias').closest('.step')); // después de confirmar se pasa al regalo
 let paso = 0;
 
 // ---------- Navegación ----------
@@ -727,7 +738,7 @@ function ir(n) {
   paso = Math.max(0, Math.min(ULTIMO, n));
   steps.forEach((s, i) => { s.hidden = i !== paso; if (i === paso) { s.style.animation = 'none'; s.offsetHeight; s.style.animation = ''; } });
   [...puntos.children].forEach((d, i) => d.classList.toggle('on', i === paso));
-  $('#panel').hidden = paso !== ULTIMO;
+  $('#panel').hidden = paso !== ESTADISTICAS;
   if (paso === 1) animarNombre();
   if (paso === 0) $('.sobre').classList.remove('abierto', 'presenta', 'zoom');
   musica.paso(paso);
@@ -743,6 +754,7 @@ let abriendo = false;
 $('#abrir').addEventListener('click', () => {
   if (abriendo) return;
   abriendo = true;
+  musica.encender();
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('.sobre').classList.add('abierto');
   setTimeout(() => $('.sobre').classList.add('presenta'), reducido ? 0 : 1300);
@@ -758,177 +770,42 @@ function animarNombre() {
   });
 }
 
-// ---------- Música: marimba tropical que cambia según el paso de la invitación ----------
+// ---------- Música: la canción (musica.m4a) suena desde que se abre el sobre ----------
+// Es un <audio> común y no sonido generado: así en iPhone suena aunque el celular esté en silencio, como un video.
+// Al llegar a la última sección sigue 5 segundos y se corta con un fundido.
 const musica = (() => {
-  const BEAT = 0.4, LOOP = 32; // 150 pulsos por minuto, 8 compases por sección
-  const m = n => 440 * Math.pow(2, (n - 69) / 12);
-  const TRIADA = { 48: [60,64,67], 45: [57,60,64], 41: [57,60,65], 43: [55,59,62] };
-  const R332 = [.75, .75, .5, .75, .75, .5]; // ritmo caribeño 3-3-2
-  const NEGRAS = [1, 1, 1, 1];
+  const audio = new Audio('musica.m4a');
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.setAttribute('playsinline', '');
+  let sonando = false, corte = null, fundido = null;
 
-  // Arma una sección de 8 compases: melodía de marimba + bajo + percusión según las opciones
-  function seccion({ compases, ritmo, raices, bombo, palma, clave, maraca, acordes, volMel = 0.45 }) {
-    const ev = [];
-    let b = 0;
-    compases.forEach(notas => notas.forEach((n, k) => {
-      if (n) ev.push({ b, tipo: 'marimba', f: m(n), vol: volMel });
-      b += ritmo[k];
-    }));
-    raices.forEach((r, c) => {
-      const t0 = c * 4;
-      [[0, r], [1.5, r], [2, r + 7], [3.5, r + 12]].forEach(([x, n]) => ev.push({ b: t0 + x, tipo: 'bajo', f: m(n), dur: 0.25, vol: bombo ? 0.3 : 0.2 }));
-      if (bombo) [0, 1, 2, 3].forEach(x => ev.push({ b: t0 + x, tipo: 'bombo' }));
-      if (palma) [0.75, 1.5, 2.75, 3.5].forEach(x => ev.push({ b: t0 + x, tipo: 'palma' }));
-      if (clave) [0, 0.75, 1.5, 2.5, 3].forEach(x => ev.push({ b: t0 + x, tipo: 'clave' }));
-      if (maraca) for (let k = 0; k < 16; k++) ev.push({ b: t0 + k * 0.25, tipo: 'maraca', vol: k % 2 ? 0.05 : 0.09 });
-      if (acordes) [0.5, 1.5, 2.5, 3.5].forEach(x => TRIADA[r].forEach(n => ev.push({ b: t0 + x, tipo: 'acorde', f: m(n) })));
-    });
-    return ev.sort((x, y) => x.b - y.b);
-  }
-
-  const SECCIONES = [
-    // 0 · Arranque: la marimba tropical original
-    seccion({
-      compases: [[72,76,79,76,72,74],[77,81,84,81,77,76],[79,74,71,74,79,77],[76,72,79,76,72,null],
-                 [84,79,76,79,84,83],[81,77,72,77,81,79],[79,83,86,83,79,77],[76,74,72,72,null,null]],
-      ritmo: R332, raices: [48,41,43,48,48,41,43,48], bombo: true, palma: true, maraca: true
-    }),
-    // 1 · Suave: marimba tranquila y maraca, para la ecografía
-    seccion({
-      compases: [[72,76,79,76],[72,76,81,76],[77,72,69,72],[74,79,83,79],[84,79,76,79],[81,76,72,76],[77,81,84,81],[79,74,71,null]],
-      ritmo: NEGRAS, raices: [48,45,41,43,48,45,41,43], maraca: true, volMel: 0.4
-    }),
-    // 2 · Juego: otra melodía, con claves, para las apuestas
-    seccion({
-      compases: [[76,72,69,72,76,79],[77,72,69,72,77,81],[79,76,72,76,79,84],[83,79,74,79,83,81],
-                 [81,76,72,76,81,79],[77,81,84,81,77,76],[76,79,84,79,76,74],[74,71,67,71,74,null]],
-      ritmo: R332, raices: [45,41,48,43,45,41,48,43], bombo: true, palma: true, clave: true, maraca: true
-    }),
-    // 3 · Fiesta: la más arriba, con acordes en el contratiempo, para confirmar y ver resultados
-    seccion({
-      compases: [[79,79,81,79,76,72],[77,77,79,77,72,69],[74,79,83,86,83,79],[84,null,79,76,72,null],
-                 [79,79,81,79,84,83],[81,81,79,77,81,84],[86,83,79,83,86,88],[84,79,76,72,null,null]],
-      ritmo: R332, raices: [48,41,43,48,48,41,43,48], bombo: true, palma: true, clave: true, maraca: true, acordes: true
-    })
-  ];
-  // Qué sección suena en cada paso: portada, nombre, eco, datos, juego, más apuestas, confirmación, estadísticas
-  const POR_PASO = [0, 0, 0, 0, 0, 0, 0, 0];
-
-  let ctx = null, master, ruido, timer = null, on = false, actual = null, deseada = 0;
-
-  // En iPhone/iPad el sonido generado se calla si el celular está en silencio. Pedir sesión de "reproducción"
-  // y tener sonando un <audio> mudo en loop hace que suene igual, como un video.
-  let mudo = null;
-  function destrabarIOS() {
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-    try {
-      if (!mudo) {
-        const n = 800, b = new DataView(new ArrayBuffer(44 + n));
-        const txt = (o, s) => [...s].forEach((c, k) => b.setUint8(o + k, c.charCodeAt(0)));
-        txt(0, 'RIFF'); b.setUint32(4, 36 + n, true); txt(8, 'WAVEfmt '); b.setUint32(16, 16, true);
-        b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true);
-        b.setUint16(32, 1, true); b.setUint16(34, 8, true); txt(36, 'data'); b.setUint32(40, n, true);
-        for (let k = 0; k < n; k++) b.setUint8(44 + k, 128);
-        mudo = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' })));
-        mudo.loop = true;
-        mudo.setAttribute('playsinline', '');
-      }
-      mudo.play().catch(() => {});
-    } catch (e) {}
-  }
-
-  function env(g, t, vol, dur, ataque = 0.006) {
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t + ataque);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  }
-  function osc(salida, tipo, f, t, dur, vol, ataque) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = tipo; o.frequency.value = f;
-    env(g, t, vol, dur, ataque);
-    o.connect(g); g.connect(salida); o.start(t); o.stop(t + dur + 0.05);
-  }
-  function golpe(salida, t, freq, filtro, vol, dur) {
-    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = ruido; f.type = filtro; f.frequency.value = freq;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    s.connect(f); f.connect(g); g.connect(salida); s.start(t); s.stop(t + dur + 0.02);
-  }
-  function sonar(salida, e, t) {
-    switch (e.tipo) {
-      case 'marimba': osc(salida, 'sine', e.f, t, 0.4, e.vol, 0.003); osc(salida, 'sine', e.f * 4, t, 0.08, e.vol * 0.18, 0.002); break;
-      case 'bajo': osc(salida, 'triangle', e.f, t, e.dur, e.vol); break;
-      case 'acorde': osc(salida, 'sine', e.f, t, 0.14, 0.09, 0.003); break;
-      case 'bombo': {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-        g.gain.setValueAtTime(0.6, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-        o.connect(g); g.connect(salida); o.start(t); o.stop(t + 0.3);
-        break;
-      }
-      case 'palma': golpe(salida, t, 1500, 'bandpass', 0.28, 0.14); golpe(salida, t + 0.012, 1500, 'bandpass', 0.2, 0.1); break;
-      case 'clave': osc(salida, 'sine', 2200, t, 0.05, 0.12, 0.001); break;
-      case 'maraca': golpe(salida, t, 5000, 'highpass', e.vol, 0.06); break;
-    }
-  }
-
-  // Empieza una sección en el tiempo `cuando`, entrando con un fundido
-  function arrancar(idx, cuando) {
-    const salida = ctx.createGain();
-    salida.gain.setValueAtTime(0, cuando);
-    salida.gain.linearRampToValueAtTime(1, cuando + 0.6);
-    salida.connect(master);
-    actual = { idx, salida, ev: SECCIONES[idx], i: 0, inicio: cuando };
-  }
-  function soltar(s, desde) {
-    s.gain.setValueAtTime(1, desde);
-    s.gain.linearRampToValueAtTime(0, desde + 0.6);
-    setTimeout(() => s.disconnect(), (desde - ctx.currentTime + 1) * 1000);
-  }
-  function tick() {
-    const a = actual; if (!a) return;
-    for (;;) {
-      const e = a.ev[a.i], t = a.inicio + e.b * BEAT;
-      if (t > ctx.currentTime + 0.5) break;
-      sonar(a.salida, e, t);
-      if (++a.i >= a.ev.length) { a.i = 0; a.inicio += LOOP * BEAT; }
-    }
-  }
-  function pintar() {
-    $('#musica').classList.toggle('on', on);
-    $('#musica').setAttribute('aria-pressed', on);
-    $('#musicaTxt').textContent = on ? 'Pausar música' : 'Música';
+  function frenarFundido() { clearTimeout(corte); clearInterval(fundido); corte = null; fundido = null; }
+  function apagarConFundido() {
+    frenarFundido();
+    // En iPhone el volumen no se puede bajar desde la página: ahí la pausa llega al final del fundido
+    fundido = setInterval(() => {
+      const v = audio.volume - 0.05;
+      if (v > 0.02) { audio.volume = v; return; }
+      clearInterval(fundido); fundido = null;
+      audio.pause();
+      audio.volume = 1;
+      sonando = false;
+    }, 100);
   }
   return {
     encender() {
-      destrabarIOS();
-      try {
-        if (!ctx) {
-          ctx = new (window.AudioContext || window.webkitAudioContext)();
-          master = ctx.createGain(); master.gain.value = 0.2;
-          master.connect(ctx.destination);
-          ruido = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
-          const d = ruido.getChannelData(0);
-          for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
-          arrancar(deseada, ctx.currentTime + 0.1);
-        }
-        ctx.resume();
-        clearInterval(timer); timer = setInterval(tick, 100);
-        on = true;
-      } catch (e) { on = false; }
-      pintar();
+      frenarFundido();
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      audio.currentTime = 0;
+      audio.volume = 1;
+      audio.play().then(() => { sonando = true; }).catch(() => { sonando = false; });
     },
-    apagar() { if (ctx) ctx.suspend(); if (mudo) mudo.pause(); clearInterval(timer); on = false; pintar(); },
-    toggle() { on ? this.apagar() : this.encender(); },
-    // Cambia de sección en el próximo compás, con fundido cruzado
+    apagar() { frenarFundido(); audio.pause(); sonando = false; },
+    toggle() { sonando ? this.apagar() : this.encender(); },
+    // Se llama en cada cambio de página
     paso(n) {
-      deseada = POR_PASO[n] ?? 0;
-      if (!ctx || !actual || actual.idx === deseada) return;
-      const ahora = ctx.currentTime + 0.15;
-      const compas = 4 * BEAT;
-      const cuando = actual.inicio + Math.ceil((ahora - actual.inicio) / compas) * compas;
-      soltar(actual.salida, cuando);
-      arrancar(deseada, cuando);
+      if (n === ULTIMO && sonando && !corte && !fundido) corte = setTimeout(apagarConFundido, 5000);
     }
   };
 })();
@@ -942,7 +819,7 @@ let evento = { ...DEF };
 let respuestas = [];
 let uid = null, esHost = false;
 let privadas = []; // respuestas con nombre, solo para la organizadora
-const juego = { parecido: '', peso: 3.3, fechaNac: '', momento: '', medida: 50, pelo: '', ojos: '' };
+const juego = { parecido: '', peso: 3.3, fechaNac: '', momento: '', pelo: '', ojos: '' };
 const PELO = { pelado: 'Pelado', poco: 'Pelusita', mucho: 'Melena' };
 const OJOS = { celeste: 'Celestes', verde: 'Verdes', marron: 'Marrones' };
 const MOMENTO = { madrugada: 'Madrugada', manana: 'Mañana', mediodia: 'Mediodía', tarde: 'Tarde', noche: 'Noche' };
@@ -987,7 +864,7 @@ function pintarEvento() {
     $('#eRegalo').value = evento.regalo; $('#eSemana').value = evento.semana;
     const n = evento.nacio || {};
     $('#nFecha').value = n.fecha || ''; $('#nHora').value = n.hora || ''; $('#nPeso').value = n.peso || '';
-    $('#nMedida').value = n.medida || ''; $('#nPelo').value = n.pelo || 'pelado'; $('#nOjos').value = n.ojos || '';
+    $('#nPelo').value = n.pelo || 'pelado'; $('#nOjos').value = n.ojos || '';
   }
 }
 $('#ecoImg').addEventListener('error', () => { $('#ecoImg').hidden = true; $('#ecoVacio').hidden = false; });
@@ -1025,9 +902,25 @@ $('#calTit').textContent = 'Febrero ' + ANIO;
 
 grupoBotones($('#momento'), v => juego.momento = v);
 
-$('#medida').addEventListener('input', e => { juego.medida = +e.target.value; $('#medidaTxt').textContent = cm(juego.medida); });
 grupoBotones($('#pelo'), v => juego.pelo = v);
 grupoBotones($('#ojos'), v => juego.ojos = v);
+
+// ---------- Regalo: copiar el alias ----------
+$('#copiarAlias').addEventListener('click', () => {
+  const alias = $('#aliasValor').textContent.trim();
+  const listo = () => {
+    $('#copiarAlias').textContent = '¡Alias copiado!';
+    setTimeout(() => $('#copiarAlias').textContent = 'Copiar alias', 2500);
+  };
+  const seleccionar = () => {
+    // Si el navegador no deja copiar solo, queda el alias marcado para copiarlo a mano
+    const r = document.createRange(); r.selectNodeContents($('#aliasValor'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { if (document.execCommand('copy')) listo(); } catch (e) {}
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(alias).then(listo).catch(seleccionar);
+  else seleccionar();
+});
 
 // ---------- Confirmación ----------
 grupoBotones($('#sino'), v => { resp.asiste = v; $('#campoPersonas').hidden = v !== 'si'; $('#formError').hidden = true; });
@@ -1044,9 +937,7 @@ function textoRespaldo(d) {
   if (d.fechaNac) t += ` y que nace el ${fechaCorta(d.fechaNac)}`;
   if (d.momento) t += ` ${d.momento === 'mediodia' ? 'al mediodía' : 'a la ' + MOMENTO[d.momento].toLowerCase()}`;
   t += '.';
-  t += ` Mide ${cm(d.medida)}`;
-  if (d.pelo) t += ` y viene con ${PELO[d.pelo].toLowerCase()}`;
-  t += '.';
+  if (d.pelo) t += ` Viene con ${PELO[d.pelo].toLowerCase()}.`;
   if (d.ojos) t += ` Va a tener los ojos ${OJOS[d.ojos].toLowerCase()}.`;
   if (d.mensaje) t += `\n${d.mensaje}`;
   return t;
@@ -1073,7 +964,7 @@ $('#form').addEventListener('submit', async e => {
   const votos = {
     asiste: resp.asiste, personas: resp.asiste === 'si' ? resp.personas : 0,
     parecido: juego.parecido, peso: juego.peso, fechaNac: juego.fechaNac, momento: juego.momento,
-    medida: juego.medida, pelo: juego.pelo, ojos: juego.ojos
+    pelo: juego.pelo, ojos: juego.ojos
   };
   const d = { ...votos, nombre, origen: 'invitacion', fechaRespuesta: new Date().toISOString() };
   if (!uid) { mostrarRespaldo(d); return; }
@@ -1083,7 +974,7 @@ $('#form').addEventListener('submit', async e => {
     $('#fallback').hidden = true;
     $('#graciasEyebrow').textContent = d.asiste === 'si' ? '¡Nos vemos ahí!' : 'Gracias por avisar';
     $('#graciasTit').textContent = d.asiste === 'si' ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
-    ir(ULTIMO);
+    ir(REGALO);
   } catch (ex) {
     mostrarRespaldo(d);
   } finally { btn.disabled = false; btn.textContent = 'Enviar respuesta'; }
@@ -1118,8 +1009,6 @@ function pintarStats() {
   const top = Object.entries(fechas).sort((a, b) => b[1] - a[1])[0];
   $('#sFecha').textContent = top ? fechaCorta(top[0]) : '-';
 
-  const medidas = respuestas.map(r => +r.medida).filter(x => x > 0);
-  $('#sMedida').textContent = medidas.length ? cm(Math.round(medidas.reduce((a, b) => a + b, 0) / medidas.length * 2) / 2) : '-';
   const masVotado = (valor, nombres) => {
     const c = {};
     respuestas.forEach(r => { const v = valor(r); if (v) c[v] = (c[v] || 0) + 1; });
@@ -1133,7 +1022,7 @@ function pintarStats() {
 }
 
 // ---------- Ganador ----------
-// Puntos: día (hasta 3), peso (hasta 3), medida (hasta 2), momento del día (2), pelo (1), ojos (1). Desempata el peso más cercano.
+// Puntos: día (hasta 3), peso (hasta 3), momento del día (2), pelo (1), ojos (1). Desempata el peso más cercano.
 function puntaje(r, n) {
   let p = 0;
   if (n.fecha && r.fechaNac) {
@@ -1141,7 +1030,6 @@ function puntaje(r, n) {
     p += d === 0 ? 3 : d <= 2 ? 2 : d <= 7 ? 1 : 0;
   }
   if (n.peso && r.peso) { const d = Math.abs(r.peso - n.peso); p += d <= 0.1 ? 3 : d <= 0.25 ? 2 : d <= 0.5 ? 1 : 0; }
-  if (n.medida && r.medida) { const d = Math.abs(r.medida - n.medida); p += d <= 0.5 ? 2 : d <= 1.5 ? 1 : 0; }
   if (n.pelo && r.pelo === n.pelo) p += 1;
   if (n.ojos && r.ojos === n.ojos) p += 1;
   if (n.hora && r.momento === momentoDe(n.hora)) p += 2;
@@ -1149,7 +1037,7 @@ function puntaje(r, n) {
 }
 // Se calcula desde el panel (necesita los nombres); el resultado se guarda en evento/datos para que lo vean todos
 function calcularGanador(n) {
-  const jugadores = privadas.filter(r => r.fechaNac || r.peso || r.medida || r.pelo || r.ojos || r.momento)
+  const jugadores = privadas.filter(r => r.fechaNac || r.peso || r.pelo || r.ojos || r.momento)
     .map(r => ({ r, pts: puntaje(r, n), dp: n.peso && r.peso ? Math.abs(r.peso - n.peso) : 99 }))
     .sort((a, b) => b.pts - a.pts || a.dp - b.dp);
   if (!jugadores.length) return { nombre: 'Nadie jugó todavía', podio: '' };
@@ -1168,7 +1056,7 @@ function pintarGanador() {
   $('#trofeoFinal').hidden = listo;
   if (!listo) return;
   const real = $('#real'); real.innerHTML = '';
-  [fechaCorta(n.fecha), n.hora ? n.hora + ' hs' : '', n.peso ? kg(n.peso) : '', n.medida ? cm(n.medida) : '', PELO[n.pelo] || '', n.ojos ? 'Ojos ' + OJOS[n.ojos].toLowerCase() : '']
+  [fechaCorta(n.fecha), n.hora ? n.hora + ' hs' : '', n.peso ? kg(n.peso) : '', PELO[n.pelo] || '', n.ojos ? 'Ojos ' + OJOS[n.ojos].toLowerCase() : '']
     .filter(Boolean).forEach(t => { const s = document.createElement('span'); s.textContent = t; real.appendChild(s); });
   $('#ganadorNom').textContent = evento.resultado.nombre;
   $('#podio').textContent = evento.resultado.podio;
@@ -1179,11 +1067,11 @@ const PARECIDO = { mama: 'Mamá', papa: 'Papá', mezcla: 'Mezcla' };
 let borrarPendiente = null;
 function pintarTabla() {
   const tb = $('#filas'); tb.innerHTML = '';
-  if (!privadas.length) { tb.innerHTML = '<tr><td colspan="11" class="muted">Todavía no respondió nadie.</td></tr>'; return; }
+  if (!privadas.length) { tb.innerHTML = '<tr><td colspan="10" class="muted">Todavía no respondió nadie.</td></tr>'; return; }
   [...privadas].sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '')).forEach(r => {
     const tr = document.createElement('tr');
     const celdas = [r.nombre, null, r.asiste === 'si' ? r.personas : '-', PARECIDO[r.parecido] || '-', r.peso ? kg(r.peso) : '-', fechaCorta(r.fechaNac) || '-',
-      MOMENTO[r.momento] || '-', r.medida ? cm(r.medida) : '-', PELO[r.pelo] || '-', OJOS[r.ojos] || '-'];
+      MOMENTO[r.momento] || '-', PELO[r.pelo] || '-', OJOS[r.ojos] || '-'];
     celdas.forEach((v, i) => {
       const td = document.createElement('td');
       if (i === 1) { const c = document.createElement('span'); c.className = 'chip ' + r.asiste; c.textContent = r.asiste === 'si' ? 'Va' : 'No va'; td.appendChild(c); }
@@ -1222,7 +1110,7 @@ $('#guardarEv').addEventListener('click', async () => {
 
 $('#guardarNac').addEventListener('click', async () => {
   const nacio = { fecha: $('#nFecha').value, hora: $('#nHora').value, peso: +$('#nPeso').value || 0,
-    medida: +$('#nMedida').value || 0, pelo: $('#nPelo').value, ojos: $('#nOjos').value };
+    pelo: $('#nPelo').value, ojos: $('#nOjos').value };
   if (!nacio.fecha) { $('#nEstado').textContent = 'Poné al menos el día en que nació.'; return; }
   $('#nEstado').textContent = 'Guardando...';
   try {
@@ -1236,7 +1124,7 @@ $('#agregarM').addEventListener('click', async () => {
   if (!nombre) { $('#mEstado').textContent = 'Poné un nombre.'; return; }
   const asiste = $('#mAsiste').value;
   const votos = { asiste, personas: asiste === 'si' ? Math.max(1, +$('#mPersonas').value || 1) : 0,
-    parecido: '', peso: 0, fechaNac: '', momento: '', medida: 0, pelo: '', ojos: '' };
+    parecido: '', peso: 0, fechaNac: '', momento: '', pelo: '', ojos: '' };
   try {
     await guardar('m-' + Date.now().toString(36), { ...votos, nombre, origen: 'manual', fechaRespuesta: new Date().toISOString() }, votos);
     $('#mNombre').value = ''; $('#mEstado').textContent = 'Agregado: ' + nombre;
@@ -1253,7 +1141,6 @@ $('#excel').addEventListener('click', () => {
     'A quién se parece': PARECIDO[r.parecido] || '',
     'Peso que apuesta (kg)': r.peso ? Number(r.peso) : '',
     'Día que apuesta': r.fechaNac || '',
-    'Medida que apuesta (cm)': r.medida ? Number(r.medida) : '',
     'Pelo': PELO[r.pelo] || '',
     'Ojos': OJOS[r.ojos] || '',
     'Momento que apuesta': MOMENTO[r.momento] || '',
@@ -1280,7 +1167,7 @@ $('#excel').addEventListener('click', () => {
   ];
   const wb = XLSX.utils.book_new();
   const ws1 = XLSX.utils.json_to_sheet(filas.length ? filas : [{ 'Nombre': 'Todavía no hay respuestas' }]);
-  ws1['!cols'] = [{ wch: 22 }, { wch: 6 }, { wch: 9 }, { wch: 17 }, { wch: 20 }, { wch: 15 }, { wch: 22 }, { wch: 10 }, { wch: 10 }, { wch: 18 }, { wch: 8 }, { wch: 16 }, { wch: 20 }];
+  ws1['!cols'] = [{ wch: 22 }, { wch: 6 }, { wch: 9 }, { wch: 17 }, { wch: 20 }, { wch: 15 }, { wch: 10 }, { wch: 10 }, { wch: 18 }, { wch: 8 }, { wch: 16 }, { wch: 20 }];
   const ws2 = XLSX.utils.aoa_to_sheet(resumen);
   ws2['!cols'] = [{ wch: 30 }, { wch: 12 }];
   XLSX.utils.book_append_sheet(wb, ws1, 'Respuestas');
@@ -1320,7 +1207,7 @@ function activarPanel() {
   panelActivo = true;
   esHost = true;
   document.body.classList.add('host');
-  $('#panel').hidden = paso !== ULTIMO;
+  $('#panel').hidden = paso !== ESTADISTICAS;
   pintarEvento();
   onSnapshot(collection(db, 'respuestas'), s => {
     privadas = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1341,7 +1228,6 @@ async function precargar() {
     if (mio.peso) { juego.peso = +mio.peso; $('#peso').value = mio.peso; $('#pesoTxt').textContent = kg(mio.peso); }
     if (mio.fechaNac) { juego.fechaNac = mio.fechaNac; marcar($('#calDias'), mio.fechaNac); }
     if (mio.momento) { juego.momento = mio.momento; marcar($('#momento'), mio.momento); }
-    if (mio.medida) { juego.medida = +mio.medida; $('#medida').value = mio.medida; $('#medidaTxt').textContent = cm(mio.medida); }
     if (mio.pelo) { juego.pelo = mio.pelo; marcar($('#pelo'), mio.pelo); }
     if (mio.ojos) { juego.ojos = mio.ojos; marcar($('#ojos'), mio.ojos); }
     $('#yaRespondio').hidden = false;
@@ -1359,7 +1245,7 @@ onAuthStateChanged(auth, u => {
 pintarEvento();
 pintarStats();
 // Con #organizacion se muestra solamente la tabla de votos y el botón del Excel
-if (location.hash === '#organizacion') { document.body.classList.add('solo-panel'); activarPanel(); ir(ULTIMO); }
+if (location.hash === '#organizacion') { document.body.classList.add('solo-panel'); activarPanel(); ir(ESTADISTICAS); }
 else ir(0);
 
 </script>
