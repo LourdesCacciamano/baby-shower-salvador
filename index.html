@@ -150,8 +150,11 @@ button{font:inherit;cursor:pointer}
 .opcion[aria-pressed="true"]{border-color:var(--tinta);background:var(--cielo2);box-shadow:inset 0 0 0 1px var(--tinta)}
 .campo{display:flex;flex-direction:column;gap:6px;text-align:left}
 .campo label,.campo .lbl{font-weight:800;font-size:.95rem}
-input[type=text],input[type=date],input[type=time],input[type=number],textarea{
-  font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--linea);background:#fff;color:var(--tinta)}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{
+  font:inherit;width:100%;min-width:0;max-width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--linea);background:#fff;color:var(--tinta)}
+/* En iPhone los campos de día y hora traen un ancho propio que no se achica: así ocupan solo su lugar */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:50px}
+.campo{min-width:0}
 textarea{min-height:76px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--tinta)}
 .peso{font-family:var(--f-disp);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
@@ -177,6 +180,17 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 .gracias-cartel p{color:var(--tinta2);font-weight:700;margin:0}
 @keyframes aparece{from{opacity:0}}
 @keyframes salta{from{opacity:0;transform:scale(.7) translateY(20px)}}
+
+/* Despedida: pantalla final al cerrar la invitación */
+.despedida{position:fixed;inset:0;z-index:45;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#d6eaf3 0%,#e9f4f8 38%,var(--papel) 72%,#f6ecdf 100%);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));animation:aparece .5s ease both}
+.despedida-cartel{position:relative;width:100%;max-width:420px;background:var(--papel);border-radius:28px;padding:26px 22px 22px;text-align:center;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 40px -18px rgba(91,67,51,.45);animation:salta .6s cubic-bezier(.3,1.4,.5,1) both}
+.despedida-cartel h2{font-size:2rem}
+.despedida-cuenta{margin:0;font-family:var(--f-disp);font-weight:700;font-size:2.4rem;line-height:1.1;color:var(--tinta)}
+.despedida-cuenta:empty{display:none}
+.despedida-fecha{margin:0;font-weight:800;color:var(--tinta2)}
 
 /* Festejo al confirmar: hojitas, nubes y animalitos que caen y suben despacio, apareciendo y desapareciendo */
 .festejo{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -233,6 +247,8 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 
 /* Panel de organización */
 .panel{text-align:left}
+.resumen-org .grande{text-align:center}
+.resumen-org .grande:first-child{background:var(--sol)}
 .panel .tabla{overflow-x:auto;border:2px solid var(--linea);border-radius:14px}
 .panel table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:760px}
 .panel td{white-space:nowrap}
@@ -243,7 +259,10 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 .chip.si{background:#e3f0e7;color:#3c6e4b}.chip.no{background:#f8e3de;color:#94402e}
 .borrar{background:none;border:0;color:#a6402c;font-weight:800;padding:2px 6px}
 .grilla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:420px){.grilla{grid-template-columns:1fr}}
+.grilla > *{min-width:0}
+@media (max-width:520px){.grilla{grid-template-columns:1fr}}
+.panel .tabla::after{content:"Deslizá la tabla para ver todas las columnas";display:block;padding:6px 10px;font-size:.75rem;color:var(--tinta2);position:sticky;left:0}
+@media (min-width:800px){.panel .tabla::after{display:none}}
 details{border:2px solid var(--linea);border-radius:16px;padding:10px 14px}
 summary{font-weight:800;cursor:pointer}
 details[open] summary{margin-bottom:12px}
@@ -476,7 +495,6 @@ body.host .solo-host[hidden]{display:none!important}
   <section class="card step" data-step="3" hidden>
     <p class="eyebrow">Anotalo</p>
     <h2>El baby shower</h2>
-    <p class="cuenta" id="cuenta" hidden></p>
     <div class="datos">
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#jirafa"/></svg></div><div><div class="k">Día</div><div class="v" id="vFecha"></div></div></div>
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg></div><div><div class="k">Hora</div><div class="v" id="vHora"></div></div></div>
@@ -629,8 +647,24 @@ body.host .solo-host[hidden]{display:none!important}
       <p><b>El día que nazca Salvador conoceremos al ganador.</b> Volvé a abrir esta invitación ese día para ver quién acertó.</p>
     </div>
     <p class="small muted" id="sinDatos">Las respuestas aparecen acá a medida que la gente confirma.</p>
-    <button class="link" type="button" data-ir="0" style="align-self:center">Ver la invitación de nuevo</button>
+    <div class="nav"><button class="link" type="button" data-ir="0">Ver la invitación de nuevo</button><button class="btn" type="button" id="cerrarInv">Cerrar invitación</button></div>
   </section>
+
+  <!-- Despedida al cerrar la invitación -->
+  <div class="despedida" id="despedida" hidden>
+    <svg class="deco nube flota" viewBox="0 0 60 36" style="left:-10px;top:8%;width:120px" aria-hidden="true"><use href="#nube"/></svg>
+    <svg class="deco nube flota" viewBox="0 0 60 36" style="right:-14px;top:18%;width:96px;animation-delay:1.2s" aria-hidden="true"><use href="#nube"/></svg>
+    <svg class="deco nube flota" viewBox="0 0 60 36" style="left:8%;bottom:10%;width:90px;animation-delay:.6s" aria-hidden="true"><use href="#nube"/></svg>
+    <div class="despedida-cartel">
+      <div class="guirnalda" aria-hidden="true" data-animales="leon jirafa cebra elefante conejo mono zorro"></div>
+      <p class="eyebrow">Gracias por pasar</p>
+      <h2>¡Nos vemos pronto!</h2>
+      <p class="despedida-cuenta" id="despedidaCuenta"></p>
+      <p class="despedida-fecha" id="despedidaFecha"></p>
+      <p class="muted">Salvador y su familia te esperan con mucho amor.</p>
+      <button class="link" type="button" id="volverAbrir">Volver a abrir la invitación</button>
+    </div>
+  </div>
 
   <!-- Cartel de gracias al confirmar -->
   <div class="gracias-capa" id="graciasCapa" hidden>
@@ -646,6 +680,7 @@ body.host .solo-host[hidden]{display:none!important}
   <section class="card panel solo-host" id="panel" hidden>
     <p class="eyebrow">Baby shower de Salvador</p>
     <h2 style="text-align:left">Votos de cada invitado</h2>
+    <div class="grandes resumen-org" id="resumenOrg"></div>
     <button class="btn" type="button" id="excel">Descargar Excel</button>
     <p class="small muted" id="excelEstado"></p>
     <div class="tabla"><table>
@@ -684,6 +719,9 @@ body.host .solo-host[hidden]{display:none!important}
           <select id="nOjos" style="font:inherit;padding:12px;border-radius:14px;border:2px solid var(--linea);background:#fff;color:var(--tinta)"><option value="">Todavía no se sabe</option><option value="celeste">Celestes</option><option value="verde">Verdes</option><option value="marron">Marrones</option></select></div>
         <button class="btn" type="button" id="guardarNac">Anunciar ganador</button>
         <p class="small muted" id="nEstado"></p>
+        <button class="btn sol" type="button" id="imgGanador" hidden>Descargar imagen del ganador</button>
+        <p class="small muted" id="imgEstado"></p>
+        <img id="imgGanadorVista" alt="Imagen con el ganador para compartir" hidden style="border-radius:16px;border:2px solid var(--linea)">
       </div>
     </details>
     <details>
@@ -919,9 +957,7 @@ function pintarEvento() {
   pendiente($('#vLugar'), evento.lugar);
   $('#vDir').textContent = evento.direccion || '';
   pendiente($('#vRegalo'), evento.regalo);
-  const dias = diasHasta(evento.fecha);
-  $('#cuenta').hidden = dias === null || dias < 0;
-  $('#cuenta').textContent = dias === 0 ? '¡Es hoy!' : dias === 1 ? '¡Es mañana!' : `Faltan ${dias} días`;
+  $('#imgGanador').hidden = !(evento.nacio && evento.nacio.fecha && evento.resultado);
   const papas = [evento.mama, evento.papa].filter(Boolean).join(' y ');
   $('#papasTxt').textContent = papas
     ? papas + ' lo esperan con muchas ganas, y quieren festejarlo con vos.'
@@ -988,6 +1024,17 @@ function cerrarGracias() {
 }
 $('#graciasSeguir').addEventListener('click', cerrarGracias);
 
+// Cerrar invitación: corta la música y muestra la despedida con los días que faltan
+$('#cerrarInv').addEventListener('click', () => {
+  musica.apagar();
+  const dias = diasHasta(evento.fecha);
+  $('#despedidaCuenta').textContent = dias === null || dias < 0 ? '' : dias === 0 ? '¡Es hoy!' : dias === 1 ? '¡Es mañana!' : `Faltan ${dias} días`;
+  const hora = evento.hora ? evento.hora.replace(/^0?(\d+):00$/, '$1') + ' hs' : '';
+  $('#despedidaFecha').textContent = [fechaLarga(evento.fecha), hora].filter(Boolean).join(' · ');
+  $('#despedida').hidden = false;
+});
+$('#volverAbrir').addEventListener('click', () => { $('#despedida').hidden = true; ir(0); });
+
 // ---------- Juego ----------
 function grupoBotones(cont, onPick) {
   cont.addEventListener('click', e => {
@@ -1023,6 +1070,138 @@ grupoBotones($('#momento'), v => juego.momento = v);
 
 grupoBotones($('#pelo'), v => juego.pelo = v);
 grupoBotones($('#ojos'), v => juego.ojos = v);
+
+// ---------- Imagen del ganador para mandar por WhatsApp ----------
+// Dibuja el fondo con nubes, hojitas y la guirnalda de animalitos (SVG), y encima los textos con las fuentes de la invitación.
+async function crearImagenGanador(n, resultado) {
+  const W = 1080, H = 1350;
+  const defs = document.querySelector('svg[width="0"]').innerHTML;
+  const animales = ['leon', 'jirafa', 'cebra', 'elefante', 'conejo', 'mono', 'zorro'];
+
+  // Guirnalda: soga curva de (0,70) a (1080,70) que baja hasta 170 en el medio
+  const ctrl = 2 * 170 - 70;
+  const yEn = x => { const t = x / W; return 70 * (1 - t) ** 2 + 2 * ctrl * t * (1 - t) + 70 * t * t; };
+  let guirnalda = `<path d="M0 70Q540 ${ctrl} 1080 70" fill="none" stroke="#a98159" stroke-width="7" stroke-linecap="round"/>`
+    + `<path d="M0 70Q540 ${ctrl} 1080 70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 7"/>`;
+  animales.forEach((a, i) => {
+    const x = W * (i + 0.5) / 7, y = yEn(x), largo = i % 2 ? 56 : 24, lado = 122;
+    guirnalda += `<path d="M${x} ${y}V${y + largo + 20}" stroke="#a98159" stroke-width="4"/>`
+      + `<rect x="${x - 8}" y="${y - 10}" width="16" height="22" rx="4" fill="#84b7cc"/>`
+      + `<use href="#${a}" x="${x - lado / 2}" y="${y + largo}" width="${lado}" height="${lado}"/>`;
+  });
+  const nube = (x, y, w) => `<use href="#nube" x="${x}" y="${y}" width="${w}" height="${w * 0.6}" color="#ffffff"/>`;
+  const hoja = (x, y, w, giro, color) => `<g transform="rotate(${giro} ${x + w / 2} ${y + w * 0.3})"><use href="#hoja" x="${x}" y="${y}" width="${w}" height="${w * 0.6}" color="${color}"/></g>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs}
+    <defs><linearGradient id="cieloImg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6f1"/><stop offset=".35" stop-color="#e4f1f7"/><stop offset=".65" stop-color="#fffdf9"/><stop offset="1" stop-color="#f3e7d6"/>
+    </linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#cieloImg)"/>
+    ${nube(-60, 230, 300)}${nube(820, 270, 280)}${nube(-40, 1130, 260)}${nube(830, 1160, 240)}${nube(420, 1240, 170)}
+    ${hoja(40, 520, 80, -30, '#9fb08a')}${hoja(960, 600, 70, 30, '#84b7cc')}${hoja(30, 900, 64, 20, '#c9a27c')}
+    ${hoja(980, 980, 76, -25, '#9fb08a')}${hoja(140, 1240, 60, 35, '#84b7cc')}${hoja(900, 1290, 56, -15, '#c9a27c')}
+    <rect x="96" y="336" width="888" height="900" rx="52" fill="#5b4333" opacity=".14"/>
+    <rect x="90" y="320" width="900" height="900" rx="52" fill="#fffdf9"/>
+    <rect x="128" y="358" width="824" height="824" rx="36" fill="none" stroke="#c9a27c" stroke-width="4" stroke-dasharray="14 12"/>
+    ${guirnalda}
+  </svg>`;
+
+  const fondo = new Image();
+  fondo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await fondo.decode();
+  try { await Promise.all(['700 90px Fredoka', '600 40px Fredoka', '800 30px Nunito', '700 30px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
+
+  const lienzo = document.createElement('canvas');
+  lienzo.width = W; lienzo.height = H;
+  const c = lienzo.getContext('2d');
+  c.drawImage(fondo, 0, 0, W, H);
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  const TINTA = '#5b4333', TINTA2 = '#8c7262';
+  const fuente = (peso, tam, familia) => `${peso} ${tam}px ${familia === 'disp' ? '"Fredoka","Comic Sans MS",sans-serif' : '"Nunito","Segoe UI",sans-serif'}`;
+  // Achica la letra hasta que el texto entra en el ancho
+  const ajustar = (txt, peso, tam, familia, ancho) => {
+    let t = tam; c.font = fuente(peso, t, familia);
+    while (c.measureText(txt).width > ancho && t > 30) { t -= 4; c.font = fuente(peso, t, familia); }
+    return t;
+  };
+  const pastilla = (txt, cx, cy, fondoColor) => {
+    c.font = fuente(800, 32, 'body');
+    const w = c.measureText(txt).width + 52, h = 62, x = cx - w / 2, y = cy - h / 2, r = 31;
+    c.fillStyle = fondoColor;
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill();
+    c.fillStyle = TINTA; c.fillText(txt, cx, cy + 11);
+    return w;
+  };
+
+  // Título
+  c.fillStyle = TINTA2; c.font = fuente(800, 30, 'body');
+  if ('letterSpacing' in c) c.letterSpacing = '6px';
+  c.fillText('¡SALVADOR YA NACIÓ!', W / 2, 440);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  // Datos reales en pastillas: fecha y hora arriba, el resto abajo
+  const hora = n.hora ? n.hora.replace(/^0?(\d+):00$/, '$1') + ' hs' : '';
+  const fila1 = [fechaLarga(n.fecha), hora].filter(Boolean).join(' · ');
+  const fila2 = [n.peso ? kg(n.peso) : '', PELO[n.pelo] || '', n.ojos ? 'Ojos ' + OJOS[n.ojos].toLowerCase() : ''].filter(Boolean);
+  pastilla(fila1, W / 2, 520, '#d6eaf3');
+  if (fila2.length) {
+    c.font = fuente(800, 32, 'body');
+    const anchos = fila2.map(t => c.measureText(t).width + 52);
+    const total = anchos.reduce((a, b) => a + b, 0) + 18 * (fila2.length - 1);
+    let x = W / 2 - total / 2;
+    fila2.forEach((t, i) => { pastilla(t, x + anchos[i] / 2, 606, '#f1e4d1'); x += anchos[i] + 18; });
+  }
+
+  // Ganador
+  const nombres = (resultado.nombre || '').split(' y ');
+  c.fillStyle = TINTA2; c.font = fuente(700, 40, 'body');
+  c.fillText(nombres.length > 1 ? 'Los ganadores de las apuestas son' : 'El ganador de las apuestas es', W / 2, 740);
+  const lineas = nombres.length > 1 ? [nombres.slice(0, -1).join(', ') + ' y', nombres[nombres.length - 1]] : nombres;
+  c.fillStyle = TINTA;
+  let y = 850; // línea de base del nombre; si hay empate van dos líneas
+  lineas.forEach((l, i) => { const t = ajustar(l, 700, 104, 'disp', 780); if (i) y += t + 10; c.fillText(l, W / 2, y); });
+  const puntos = (resultado.podio || '').split(' · ')[0];
+  if (puntos) { y += 84; c.fillStyle = TINTA2; c.font = fuente(600, 44, 'disp'); c.fillText('con ' + puntos, W / 2, y); }
+
+  // Le siguen
+  const siguen = (resultado.podio || '').split(' · Le siguen: ')[1];
+  if (siguen) {
+    c.fillStyle = TINTA2; c.font = fuente(700, 32, 'body');
+    const txt = 'Le siguen: ' + siguen;
+    ajustar(txt, 700, 32, 'body', 780);
+    c.fillText(txt, W / 2, Math.min(y + 80, 1100));
+  }
+
+  c.fillStyle = TINTA; c.font = fuente(800, 34, 'body');
+  c.fillText('¡Gracias a todos por jugar!', W / 2, 1160);
+
+  return new Promise(res => lienzo.toBlob(res, 'image/png'));
+}
+
+$('#imgGanador').addEventListener('click', async () => {
+  const est = $('#imgEstado');
+  if (!evento.nacio || !evento.resultado) { est.textContent = 'Primero cargá los datos y tocá "Anunciar ganador".'; return; }
+  est.textContent = 'Armando la imagen...';
+  try {
+    const blob = await crearImagenGanador(evento.nacio, evento.resultado);
+    $('#imgGanadorVista').src = URL.createObjectURL(blob);
+    $('#imgGanadorVista').hidden = false;
+    const archivo = new File([blob], 'ganador-baby-shower-salvador.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      await navigator.share({ files: [archivo], title: 'Ganador del baby shower de Salvador' }).catch(() => {});
+      est.textContent = 'Si no se abrió para compartir, mantené apretada la imagen de abajo para guardarla.';
+    } else {
+      const a = document.createElement('a');
+      a.href = $('#imgGanadorVista').src; a.download = 'ganador-baby-shower-salvador.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      est.textContent = 'Imagen descargada. También podés mantener apretada la imagen de abajo para guardarla.';
+    }
+  } catch (e) {
+    est.textContent = 'No se pudo armar la imagen. Probá de nuevo.';
+  }
+});
 
 // ---------- Regalo: copiar el alias ----------
 $('#copiarAlias').addEventListener('click', () => {
@@ -1184,7 +1363,23 @@ function pintarGanador() {
 // ---------- Panel de organización (link con #organizacion) ----------
 const PARECIDO = { mama: 'Mamá', papa: 'Papá', mezcla: 'Mezcla' };
 let borrarPendiente = null;
+// Totales arriba de la tabla de organización
+function pintarResumenOrg(lista) {
+  const van = lista.filter(r => r.asiste === 'si');
+  const personas = van.reduce((a, r) => a + (+r.personas || 0), 0);
+  const cont = $('#resumenOrg'); cont.innerHTML = '';
+  [[personas, personas === 1 ? 'persona va' : 'personas van en total'],
+   [van.length, van.length === 1 ? 'respuesta de que va' : 'respuestas de que van'],
+   [lista.length - van.length, 'no pueden']].forEach(([n, txt]) => {
+    const d = document.createElement('div'); d.className = 'grande';
+    const b = document.createElement('b'); b.textContent = n;
+    const s = document.createElement('span'); s.textContent = txt;
+    d.append(b, s); cont.appendChild(d);
+  });
+}
+
 function pintarTabla() {
+  pintarResumenOrg(privadas);
   const tb = $('#filas'); tb.innerHTML = '';
   if (!privadas.length) { tb.innerHTML = '<tr><td colspan="10" class="muted">Todavía no respondió nadie.</td></tr>'; return; }
   [...privadas].sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '')).forEach(r => {
