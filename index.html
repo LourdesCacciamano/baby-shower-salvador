@@ -168,6 +168,16 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 /* Cuenta regresiva de los datos del evento */
 .cuenta{align-self:center;margin:-6px 0 0;background:var(--sol);color:var(--tinta);font-weight:800;border-radius:999px;padding:6px 18px;font-size:.95rem;box-shadow:0 3px 0 var(--sol-osc)}
 
+/* Cartel de gracias que aparece al confirmar, antes de pasar al regalo */
+.gracias-capa{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(235,223,204,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));animation:aparece .3s ease both}
+.gracias-cartel{width:100%;max-width:420px;background:var(--papel);border-radius:28px;padding:26px 22px 24px;text-align:center;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 18px 40px -18px rgba(91,67,51,.45);animation:salta .55s cubic-bezier(.3,1.4,.5,1) both}
+.gracias-cartel h2{font-size:1.9rem}
+.gracias-cartel p{color:var(--tinta2);font-weight:700;margin:0}
+@keyframes aparece{from{opacity:0}}
+@keyframes salta{from{opacity:0;transform:scale(.7) translateY(20px)}}
+
 /* Festejo al confirmar: hojitas, nubes y animalitos que caen y suben despacio, apareciendo y desapareciendo */
 .festejo{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .festejo svg{position:absolute;height:auto;opacity:0;animation-duration:var(--d);animation-delay:var(--r);animation-timing-function:ease-in-out;animation-fill-mode:forwards}
@@ -622,6 +632,16 @@ body.host .solo-host[hidden]{display:none!important}
     <button class="link" type="button" data-ir="0" style="align-self:center">Ver la invitación de nuevo</button>
   </section>
 
+  <!-- Cartel de gracias al confirmar -->
+  <div class="gracias-capa" id="graciasCapa" hidden>
+    <div class="gracias-cartel" role="status" aria-live="polite">
+      <div class="guirnalda" aria-hidden="true" data-animales="leon jirafa cebra elefante conejo mono zorro"></div>
+      <h2 id="graciasCartelTit">¡Gracias por confirmar!</h2>
+      <p id="graciasCartelTxt">Salvador ya te está esperando</p>
+      <button class="btn sol" type="button" id="graciasSeguir">Seguir</button>
+    </div>
+  </div>
+
   <!-- Panel de organización -->
   <section class="card panel solo-host" id="panel" hidden>
     <p class="eyebrow">Baby shower de Salvador</p>
@@ -770,8 +790,8 @@ $('#abrir').addEventListener('click', () => {
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('.sobre').classList.add('abierto');
   setTimeout(() => $('.sobre').classList.add('presenta'), reducido ? 0 : 1300);
-  setTimeout(() => $('.sobre').classList.add('zoom'), reducido ? 0 : 2750);
-  setTimeout(() => { ir(1); abriendo = false; }, reducido ? 150 : 3650);
+  setTimeout(() => $('.sobre').classList.add('zoom'), reducido ? 0 : 2350);
+  setTimeout(() => { ir(1); abriendo = false; }, reducido ? 150 : 3250);
 });
 
 function animarNombre() {
@@ -917,6 +937,24 @@ function festejar() {
   setTimeout(() => capa.remove(), 9500);
 }
 
+// Cartel de gracias: aparece al confirmar (con festejo si va), queda unos segundos y después pasa al regalo
+let timerGracias = null;
+function mostrarGracias(va) {
+  $('#graciasCartelTit').textContent = va ? '¡Gracias por confirmar!' : '¡Gracias por avisar!';
+  $('#graciasCartelTxt').textContent = va ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
+  $('#graciasCapa').hidden = false;
+  if (va) festejar();
+  clearTimeout(timerGracias);
+  timerGracias = setTimeout(cerrarGracias, 4500);
+}
+function cerrarGracias() {
+  clearTimeout(timerGracias);
+  if ($('#graciasCapa').hidden) return;
+  $('#graciasCapa').hidden = true;
+  ir(REGALO);
+}
+$('#graciasSeguir').addEventListener('click', cerrarGracias);
+
 // ---------- Juego ----------
 function grupoBotones(cont, onPick) {
   cont.addEventListener('click', e => {
@@ -1022,8 +1060,7 @@ $('#form').addEventListener('submit', async e => {
     $('#fallback').hidden = true;
     $('#graciasEyebrow').textContent = d.asiste === 'si' ? '¡Nos vemos ahí!' : 'Gracias por avisar';
     $('#graciasTit').textContent = d.asiste === 'si' ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
-    ir(REGALO);
-    if (d.asiste === 'si') festejar();
+    mostrarGracias(d.asiste === 'si');
   } catch (ex) {
     mostrarRespaldo(d);
   } finally { btn.disabled = false; btn.textContent = 'Enviar respuesta'; }
