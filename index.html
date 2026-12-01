@@ -804,40 +804,73 @@ function animarNombre() {
 
 // ---------- Música: la canción (musica.m4a) suena desde que se abre el sobre ----------
 // Es un <audio> común y no sonido generado: así en iPhone suena aunque el celular esté en silencio, como un video.
-// Al llegar a la última sección sigue 5 segundos y se corta con un fundido.
+// Al llegar a la última sección sigue 5 segundos y se corta. Si la persona sale de la invitación, se pausa.
 const musica = (() => {
-  const audio = new Audio('musica.m4a');
+  const ARCHIVO = 'musica.m4a';
+  const audio = new Audio(ARCHIVO);
   audio.loop = true;
   audio.preload = 'auto';
   audio.setAttribute('playsinline', '');
-  let sonando = false, corte = null, fundido = null;
+  let activa = false;        // entre "Abrir invitación" y el corte final
+  let pausadaPorSalir = false;
+  let corte = null, fundido = null;
+
+  // Baja la canción entera mientras se ve el sobre, así al tocar "Abrir invitación" arranca al instante
+  if (location.hash !== '#organizacion') {
+    fetch(ARCHIVO).then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { if (!activa) { audio.src = URL.createObjectURL(b); audio.load(); } })
+      .catch(() => {});
+  }
 
   function frenarFundido() { clearTimeout(corte); clearInterval(fundido); corte = null; fundido = null; }
+  function terminar() {
+    frenarFundido();
+    audio.pause();
+    audio.volume = 1;
+    activa = false;
+    pausadaPorSalir = false;
+  }
   function apagarConFundido() {
     frenarFundido();
-    // En iPhone el volumen no se puede bajar desde la página: ahí la pausa llega al final del fundido
+    // En iPhone la página no puede cambiar el volumen: ahí se corta directo
+    const antes = audio.volume;
+    audio.volume = Math.max(0, antes - 0.01);
+    const puedeBajar = audio.volume !== antes;
+    audio.volume = antes;
+    if (!puedeBajar) { terminar(); return; }
     fundido = setInterval(() => {
       const v = audio.volume - 0.05;
-      if (v > 0.02) { audio.volume = v; return; }
-      clearInterval(fundido); fundido = null;
-      audio.pause();
-      audio.volume = 1;
-      sonando = false;
-    }, 100);
+      if (v > 0.02) audio.volume = v;
+      else terminar();
+    }, 80);
   }
+
+  // Si la persona cambia de app, bloquea el celular o cierra la pestaña, la música se pausa
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (!audio.paused) { audio.pause(); pausadaPorSalir = true; }
+    } else if (pausadaPorSalir && activa) {
+      pausadaPorSalir = false;
+      audio.play().catch(() => {});
+    }
+  });
+  window.addEventListener('pagehide', () => { audio.pause(); });
+
   return {
     encender() {
       frenarFundido();
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-      audio.currentTime = 0;
+      activa = true;
+      pausadaPorSalir = false;
       audio.volume = 1;
-      audio.play().then(() => { sonando = true; }).catch(() => { sonando = false; });
+      try { audio.currentTime = 0; } catch (e) {}
+      audio.play().catch(() => {});
     },
-    apagar() { frenarFundido(); audio.pause(); sonando = false; },
-    toggle() { sonando ? this.apagar() : this.encender(); },
-    // Se llama en cada cambio de página
+    apagar() { terminar(); },
+    toggle() { activa ? this.apagar() : this.encender(); },
+    // Se llama en cada cambio de página: al llegar a la última, 5 segundos más y se corta
     paso(n) {
-      if (n === ULTIMO && sonando && !corte && !fundido) corte = setTimeout(apagarConFundido, 5000);
+      if (n === ULTIMO && activa && !corte && !fundido) corte = setTimeout(apagarConFundido, 5000);
     }
   };
 })();
