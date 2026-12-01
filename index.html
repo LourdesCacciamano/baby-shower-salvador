@@ -286,7 +286,11 @@ body.host .solo-host[hidden]{display:none!important}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .toque{font-size:.85rem;color:var(--tinta2);font-weight:700}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Con "Reducir movimiento" se apagan las animaciones decorativas que se repiten; la apertura del sobre,
+   el cartel de gracias y el festejo se ven igual porque son cortos y aparecen al tocar un botón */
+@media (prefers-reduced-motion:reduce){
+  *:not(.sobre *):not(.festejo *):not(.gracias-capa):not(.gracias-cartel),*::before,*::after{animation:none!important;transition:none!important}
+}
 
 /* Animalitos tejidos y decoración */
 .animal{display:block;width:100%;height:auto;overflow:visible}
@@ -667,15 +671,6 @@ body.host .solo-host[hidden]{display:none!important}
     </div>
   </div>
 
-  <!-- Cartel de gracias al confirmar -->
-  <div class="gracias-capa" id="graciasCapa" hidden>
-    <div class="gracias-cartel" role="status" aria-live="polite">
-      <div class="guirnalda" aria-hidden="true" data-animales="leon jirafa cebra elefante conejo mono zorro"></div>
-      <h2 id="graciasCartelTit">¡Gracias por confirmar!</h2>
-      <p id="graciasCartelTxt">Salvador ya te está esperando</p>
-      <button class="btn sol" type="button" id="graciasSeguir">Seguir</button>
-    </div>
-  </div>
 
   <!-- Panel de organización -->
   <section class="card panel solo-host" id="panel" hidden>
@@ -826,11 +821,11 @@ $('#abrir').addEventListener('click', () => {
   if (abriendo) return;
   abriendo = true;
   musica.encender();
-  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La apertura se ve siempre, aunque el celular tenga "Reducir movimiento": es corta y la pidió la persona al tocar
   $('.sobre').classList.add('abierto');
-  setTimeout(() => $('.sobre').classList.add('presenta'), reducido ? 0 : 1300);
-  setTimeout(() => $('.sobre').classList.add('zoom'), reducido ? 0 : 2350);
-  setTimeout(() => { ir(1); abriendo = false; }, reducido ? 150 : 3250);
+  setTimeout(() => $('.sobre').classList.add('presenta'), 1300);
+  setTimeout(() => $('.sobre').classList.add('zoom'), 2350);
+  setTimeout(() => { ir(1); abriendo = false; }, 3250);
 });
 
 function animarNombre() {
@@ -983,7 +978,6 @@ function diasHasta(iso) {
 
 // Festejo cuando alguien confirma que va: pocas piezas, lentas, unas caen y otras suben como globitos
 function festejar() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const SVG = 'http://www.w3.org/2000/svg';
   const piezas = ['hoja', 'nube', 'leon', 'hoja', 'jirafa', 'cebra', 'hoja', 'elefante', 'nube', 'conejo', 'hoja', 'mono', 'zorro'];
   const colores = ['#9fb08a', '#c9a27c', '#84b7cc', '#b3d8e8'];
@@ -1000,32 +994,25 @@ function festejar() {
     s.appendChild(u);
     const ancho = tipo === 'hoja' ? 18 + Math.random() * 12 : tipo === 'nube' ? 40 + Math.random() * 20 : 32 + Math.random() * 14;
     s.style.cssText = `left:${4 + Math.random() * 88}%;width:${ancho}px;color:${tipo === 'nube' ? '#fff' : colores[k % colores.length]};`
-      + `--d:${2.6 + Math.random() * 1}s;--r:${Math.random() * 0.4}s;--x:${(Math.random() - 0.5) * 120}px;--g:${(Math.random() - 0.5) * 240}deg`;
+      + `--d:${2.2 + Math.random() * 0.8}s;--r:${Math.random() * 0.3}s;--x:${(Math.random() - 0.5) * 120}px;--g:${(Math.random() - 0.5) * 240}deg`;
     capa.appendChild(s);
   }
   document.body.appendChild(capa);
-  // Todas las piezas terminan en unos 4 segundos, antes de que se cierre el cartel de gracias
-  setTimeout(() => capa.remove(), 4300);
+  // Todas las piezas terminan en poco más de 3 segundos
+  setTimeout(() => capa.remove(), 3400);
 }
 
-// Cartel de gracias: aparece al confirmar (con festejo si va), queda unos segundos y después pasa al regalo
+// Al confirmar: si va, el festejo pasa sobre la página de confirmación y recién al terminar va al regalo
 let timerGracias = null;
 function mostrarGracias(va) {
-  $('#graciasCartelTit').textContent = va ? '¡Gracias por confirmar!' : '¡Gracias por avisar!';
-  $('#graciasCartelTxt').textContent = va ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
-  $('#graciasCapa').hidden = false;
-  if (va) festejar();
   clearTimeout(timerGracias);
-  timerGracias = setTimeout(cerrarGracias, 4500);
+  if (!va) { ir(REGALO); return; }
+  festejar();
+  timerGracias = setTimeout(() => {
+    document.querySelectorAll('.festejo').forEach(f => f.remove());
+    ir(REGALO);
+  }, 3400);
 }
-function cerrarGracias() {
-  clearTimeout(timerGracias);
-  if ($('#graciasCapa').hidden) return;
-  $('#graciasCapa').hidden = true;
-  document.querySelectorAll('.festejo').forEach(f => f.remove()); // si tocaron "Seguir" antes, no sigue en la otra página
-  ir(REGALO);
-}
-$('#graciasSeguir').addEventListener('click', cerrarGracias);
 
 // Cerrar invitación: corta la música y muestra la despedida con los días que faltan
 $('#cerrarInv').addEventListener('click', () => {
