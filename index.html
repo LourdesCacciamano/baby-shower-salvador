@@ -165,6 +165,17 @@ input[type=range]{width:100%;accent-color:var(--tinta)}
 .aviso{background:#f7f0e5;border:2px solid #e6d3b8;border-radius:16px;padding:12px 14px;text-align:left;font-size:.92rem;display:flex;flex-direction:column;gap:8px}
 .aviso pre{white-space:pre-wrap;font-family:inherit;margin:0;background:#fff;border-radius:10px;padding:10px;font-size:.88rem}
 .error{color:#a6402c;font-weight:700;font-size:.9rem}
+/* Cuenta regresiva de los datos del evento */
+.cuenta{align-self:center;margin:-6px 0 0;background:var(--sol);color:var(--tinta);font-weight:800;border-radius:999px;padding:6px 18px;font-size:.95rem;box-shadow:0 3px 0 var(--sol-osc)}
+
+/* Festejo al confirmar: hojitas, nubes y animalitos que caen y suben despacio, apareciendo y desapareciendo */
+.festejo{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.festejo svg{position:absolute;height:auto;opacity:0;animation-duration:var(--d);animation-delay:var(--r);animation-timing-function:ease-in-out;animation-fill-mode:forwards}
+.festejo svg.baja{top:-70px;animation-name:caeFestejo}
+.festejo svg.sube{bottom:-70px;animation-name:subeFestejo}
+@keyframes caeFestejo{12%{opacity:.95}80%{opacity:.95}to{opacity:0;transform:translate(var(--x),calc(100vh + 140px)) rotate(var(--g))}}
+@keyframes subeFestejo{12%{opacity:.95}80%{opacity:.95}to{opacity:0;transform:translate(var(--x),calc(-100vh - 140px)) rotate(var(--g))}}
+
 .cal{border:2px solid var(--linea);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .cal-tit{font-family:var(--f-disp);font-weight:800;font-size:1.2rem;text-align:center}
 .cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -455,6 +466,7 @@ body.host .solo-host[hidden]{display:none!important}
   <section class="card step" data-step="3" hidden>
     <p class="eyebrow">Anotalo</p>
     <h2>El baby shower</h2>
+    <p class="cuenta" id="cuenta" hidden></p>
     <div class="datos">
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#jirafa"/></svg></div><div><div class="k">Día</div><div class="v" id="vFecha"></div></div></div>
       <div class="dato"><div class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg></div><div><div class="k">Hora</div><div class="v" id="vHora"></div></div></div>
@@ -854,6 +866,9 @@ function pintarEvento() {
   pendiente($('#vLugar'), evento.lugar);
   $('#vDir').textContent = evento.direccion || '';
   pendiente($('#vRegalo'), evento.regalo);
+  const dias = diasHasta(evento.fecha);
+  $('#cuenta').hidden = dias === null || dias < 0;
+  $('#cuenta').textContent = dias === 0 ? '¡Es hoy!' : dias === 1 ? '¡Es mañana!' : `Faltan ${dias} días`;
   const papas = [evento.mama, evento.papa].filter(Boolean).join(' y ');
   $('#papasTxt').textContent = papas
     ? papas + ' lo esperan con muchas ganas, y quieren festejarlo con vos.'
@@ -868,6 +883,39 @@ function pintarEvento() {
   }
 }
 $('#ecoImg').addEventListener('error', () => { $('#ecoImg').hidden = true; $('#ecoVacio').hidden = false; });
+
+function diasHasta(iso) {
+  if (!iso) return null;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const d = new Date(iso + 'T00:00:00');
+  return isNaN(d) ? null : Math.round((d - hoy) / 864e5);
+}
+
+// Festejo cuando alguien confirma que va: pocas piezas, lentas, unas caen y otras suben como globitos
+function festejar() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SVG = 'http://www.w3.org/2000/svg';
+  const piezas = ['hoja', 'nube', 'leon', 'hoja', 'jirafa', 'cebra', 'hoja', 'elefante', 'nube', 'conejo', 'hoja', 'mono', 'zorro'];
+  const colores = ['#9fb08a', '#c9a27c', '#84b7cc', '#b3d8e8'];
+  const capa = document.createElement('div');
+  capa.className = 'festejo';
+  capa.setAttribute('aria-hidden', 'true');
+  for (let k = 0; k < 26; k++) {
+    const tipo = piezas[k % piezas.length];
+    const s = document.createElementNS(SVG, 'svg');
+    s.setAttribute('viewBox', tipo === 'hoja' ? '0 0 40 24' : tipo === 'nube' ? '0 0 60 36' : '0 0 100 100');
+    s.setAttribute('class', k % 3 === 0 ? 'sube' : 'baja');
+    const u = document.createElementNS(SVG, 'use');
+    u.setAttribute('href', '#' + tipo);
+    s.appendChild(u);
+    const ancho = tipo === 'hoja' ? 18 + Math.random() * 12 : tipo === 'nube' ? 40 + Math.random() * 20 : 32 + Math.random() * 14;
+    s.style.cssText = `left:${4 + Math.random() * 88}%;width:${ancho}px;color:${tipo === 'nube' ? '#fff' : colores[k % colores.length]};`
+      + `--d:${5 + Math.random() * 2.5}s;--r:${Math.random() * 1.6}s;--x:${(Math.random() - 0.5) * 120}px;--g:${(Math.random() - 0.5) * 240}deg`;
+    capa.appendChild(s);
+  }
+  document.body.appendChild(capa);
+  setTimeout(() => capa.remove(), 9500);
+}
 
 // ---------- Juego ----------
 function grupoBotones(cont, onPick) {
@@ -975,6 +1023,7 @@ $('#form').addEventListener('submit', async e => {
     $('#graciasEyebrow').textContent = d.asiste === 'si' ? '¡Nos vemos ahí!' : 'Gracias por avisar';
     $('#graciasTit').textContent = d.asiste === 'si' ? 'Salvador ya te está esperando' : 'Salvador te va a extrañar';
     ir(REGALO);
+    if (d.asiste === 'si') festejar();
   } catch (ex) {
     mostrarRespaldo(d);
   } finally { btn.disabled = false; btn.textContent = 'Enviar respuesta'; }
