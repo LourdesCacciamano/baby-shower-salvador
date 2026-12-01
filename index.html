@@ -1000,11 +1000,12 @@ function festejar() {
     s.appendChild(u);
     const ancho = tipo === 'hoja' ? 18 + Math.random() * 12 : tipo === 'nube' ? 40 + Math.random() * 20 : 32 + Math.random() * 14;
     s.style.cssText = `left:${4 + Math.random() * 88}%;width:${ancho}px;color:${tipo === 'nube' ? '#fff' : colores[k % colores.length]};`
-      + `--d:${5 + Math.random() * 2.5}s;--r:${Math.random() * 1.6}s;--x:${(Math.random() - 0.5) * 120}px;--g:${(Math.random() - 0.5) * 240}deg`;
+      + `--d:${2.6 + Math.random() * 1}s;--r:${Math.random() * 0.4}s;--x:${(Math.random() - 0.5) * 120}px;--g:${(Math.random() - 0.5) * 240}deg`;
     capa.appendChild(s);
   }
   document.body.appendChild(capa);
-  setTimeout(() => capa.remove(), 9500);
+  // Todas las piezas terminan en unos 4 segundos, antes de que se cierre el cartel de gracias
+  setTimeout(() => capa.remove(), 4300);
 }
 
 // Cartel de gracias: aparece al confirmar (con festejo si va), queda unos segundos y después pasa al regalo
@@ -1021,6 +1022,7 @@ function cerrarGracias() {
   clearTimeout(timerGracias);
   if ($('#graciasCapa').hidden) return;
   $('#graciasCapa').hidden = true;
+  document.querySelectorAll('.festejo').forEach(f => f.remove()); // si tocaron "Seguir" antes, no sigue en la otra página
   ir(REGALO);
 }
 $('#graciasSeguir').addEventListener('click', cerrarGracias);
